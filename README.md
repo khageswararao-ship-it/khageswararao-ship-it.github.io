@@ -1,6 +1,6 @@
 # Ravada Khageswararao – Official Google Knowledge Panel Developer Portfolio
 
-An interactive, pixel-perfect Google Search Knowledge Panel web portfolio for **Ravada Khageswararao** (Frontend & Mobile Software Engineer).
+An interactive, pixel-perfect Google Search Knowledge Panel web portfolio for **Ravada Khageswararao** (Full-Stack Developer & Mobile Engineer).
 
 Built with embedded **Schema.org JSON-LD** structured data to optimize for Googlebot indexing and Google Knowledge Graph recognition.
 

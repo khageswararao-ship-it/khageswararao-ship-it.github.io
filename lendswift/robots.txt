@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lendswift-loan-application-three-chi.vercel.app/sitemap.xml
