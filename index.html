@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ravada Khageswararao — Full-Stack Developer & Mobile Engineer | FinTech Architect</title>
   
   <!-- High-Res Favicons (SVG, PNG, ICO) with cache-busting -->
@@ -16,6 +16,8 @@
   <meta name="description" content="Official portfolio of Ravada Khageswararao (also searched as Khages, Khagi, Kagesh, Khageswarrao, Khagrawarao, or Kageshwarrao) — Full-Stack Developer & Mobile Engineer based in Andhra Pradesh, India. Creator of LendSwift, Sankalp HRMS, and Harbour Link.">
   <meta name="keywords" content="Ravada Khageswararao, Khages, Khagi, Kagesh, Khageswarrao, Khagrawarao, Kageshwarrao, Khagesh, Kageswar, Kageswar Rao, Ravada Khageswar Rao, RK, Full-Stack Developer, Full Stack Engineer, Mobile Developer, Android Developer, Node.js, Express, TiDB Cloud, Kotlin, React 18, Vite, Sankalp HRMS, LendSwift, Harbour Link, Premium Pay, Andhra Pradesh, India">
   <meta name="author" content="Ravada Khageswararao (Khages, Khagi, Kagesh, Khageswarrao, Khagrawarao, Kageshwarrao)">
+  <meta property="og:site_name" content="Ravada Khageswararao — Full-Stack Developer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta property="og:title" content="Ravada Khageswararao (Khages) — Full-Stack Developer">
   <meta property="og:description" content="Official Full-Stack Developer portfolio and live web applications (LendSwift, Sankalp HRMS, Harbour Link) built by Ravada Khageswararao (Khages, Khagi, Kagesh, Khageswarrao, Khagrawarao, Kageshwarrao).">
   <meta property="og:image" content="https://khageswararao-ship-it.github.io/profile.jpg">
@@ -821,7 +823,7 @@
 
     .hero-title .name-first {
       display: block;
-      font-size: clamp(34px, 4.6vw, 60px);
+      font-size: clamp(28px, 6.5vw, 60px);
       letter-spacing: 1px;
       line-height: 1.02;
       margin-bottom: 2px;
@@ -830,7 +832,7 @@
 
     .hero-title .name-last {
       display: block;
-      font-size: clamp(25px, 3.3vw, 43px);
+      font-size: clamp(18px, 4.4vw, 43px);
       letter-spacing: -0.5px;
       line-height: 1.06;
       white-space: nowrap;
@@ -3273,8 +3275,17 @@
     const laserLineEl = document.getElementById('preloaderLaserLine');
 
     let currentProgress = 0;
+    const isBotCrawler = /bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit/i.test(navigator.userAgent || '');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (isBotCrawler || prefersReducedMotion) {
+      if (preloader) preloader.style.display = 'none';
+      document.querySelectorAll('.slide-up').forEach(el => el.classList.add('revealed'));
+      if (typeof startStatsCounters === 'function') startStatsCounters();
+    }
+
     const progressInterval = setInterval(() => {
-      const increment = Math.floor(Math.random() * 8) + 4;
+      const increment = Math.floor(Math.random() * 12) + 8;
       currentProgress = Math.min(100, currentProgress + increment);
       
       if (barEl) barEl.style.width = currentProgress + '%';
@@ -3286,11 +3297,16 @@
         setTimeout(() => {
           if (progressWrapEl) progressWrapEl.style.opacity = '0.35';
           if (startBoxEl) startBoxEl.classList.add('visible');
-        }, 150);
-      }
-    }, 35);
+        }, 120);
 
-    let portfolioLaunched = false;
+        // Auto-open cleanly on mobile/desktop if user hasn't tapped within 1.8s
+        setTimeout(() => {
+          if (!portfolioLaunched) launchPortfolioExperience();
+        }, 1800);
+      }
+    }, 30);
+
+    let portfolioLaunched = isBotCrawler || prefersReducedMotion;
     function launchPortfolioExperience() {
       if (portfolioLaunched) return;
       portfolioLaunched = true;
@@ -3311,6 +3327,12 @@
         }, 900);
       }, 250);
     }
+
+    // Fail-safe: ensure page is never stuck behind preloader or invisible on any mobile browser
+    setTimeout(() => {
+      if (!portfolioLaunched) launchPortfolioExperience();
+      document.querySelectorAll('.slide-up').forEach(el => el.classList.add('revealed'));
+    }, 3500);
 
     // Keyboard support: Press Enter or Space to launch when ready
     window.addEventListener('keydown', (e) => {
@@ -3475,12 +3497,13 @@
           }
         });
       }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.02,
+        rootMargin: '120px 0px 120px 0px'
       });
 
       document.querySelectorAll('.slide-up').forEach(el => observer.observe(el));
     }
+    triggerSlideUp();
 
     // ----------------------------------------------------
     // 4. STATS COUNTER COUNT-UP
